@@ -1,0 +1,70 @@
+<div style="display:flex; align-items: center;">
+  <p id="hrs">H</p>
+  <p id="colon">:</p>
+  <p id="mins">M</p>
+  <p id="colon-s">:</p>
+  <p id="sec"></p>
+  <p id="ap" style="margin-left:0.3em">XM</p>
+  <div id="daybox" style="margin-left:0.3em"><p id=day>DAY</p></div>
+  <p id="temp">##°F</p>
+</div>
+<style>
+    p {
+        font-family:sans-serif;
+        font-weight: 700;
+        text-transform: uppercase;
+        
+    }
+    #hrs, #mins, #sec, #temp, #colon, #colon-s, #ap {
+        font-size: 48px
+    }
+    #daybox {
+        background-color: black;
+        padding: 12px;
+        font-size: 36px;
+        border-radius: 15px;
+        color: white;
+    }
+    p {
+        margin: 0;
+        line-height: 1;
+    }
+    body {
+        padding: 0;
+        margin: 0;
+    }
+    #temp {
+        margin-left: auto;
+    }
+</style>
+<script>
+setInterval(upClock, 1000);
+setInterval(upWeather, 600000);
+function upClock() {
+    const d = new Date();
+    document.getElementById("hrs").innerHTML = d.getHours() % 12 || 12; // Hours (The "% 12 || 12" is an AM/PM switch)
+    if (d.getMinutes() < 10) { // Minutes (Automatically adds 0 if the number is single-digit)
+document.getElementById("mins").innerHTML = "0" + d.getMinutes(); }
+    else {
+    document.getElementById("mins").innerHTML = d.getMinutes();
+    }
+    if (d.getSeconds() < 10) { // Seconds (Same auto-add 0 as minutes)
+    document.getElementById("sec").innerHTML = "0" + d.getSeconds(); }
+    else {
+    document.getElementById("sec").innerHTML = d.getSeconds();
+    }
+    if (d.getHours() > 11) { // AM/PM display
+document.getElementById("ap").innerHTML = "PM" }
+    else {
+    document.getElementById("ap").innerHTML = "AM"
+    }
+    document.getElementById("day").innerHTML = d.toLocaleDateString('en-US', { weekday: 'short' }); // Day of the week
+}
+async function upWeather() {
+    const wapi = await (await fetch('https://api.weatherapi.com/v1/current.json?key=GET_YOUR_OWN_BROKE_BOY&q=INSERT_CITY_NAME')).json();
+    const temp = wapi.current.temp_f;
+    document.getElementById("temp").innerHTML = Math.round(temp) + "°F";
+}
+upClock();
+upWeather();
+</script>
