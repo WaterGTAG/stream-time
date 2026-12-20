@@ -6,7 +6,7 @@
   <p id="sec"></p>
   <p id="ap" style="margin-left:0.2em">XM</p>
   <div id="daybox" style="margin-left:0.3em"><p id=day>DAY</p></div>
-  <p id="temp">##°F</p>
+  <p id="temp">##\u00B0F</p>
 </div>
 <style>
     p {
@@ -63,7 +63,7 @@ document.getElementById("ap").innerHTML = "PM" }
 async function upWeather() {
     const wapi = await (await fetch('https://api.weatherapi.com/v1/current.json?key=GET_YOUR_OWN_BROKE_BOY&q=INSERT_CITY_NAME')).json();
     const temp = wapi.current.temp_f;
-    document.getElementById("temp").innerHTML = Math.round(temp) + "°F";
+    document.getElementById("temp").innerHTML = Math.round(temp) + "\u00B0F";
 }
 upClock();
 upWeather();
