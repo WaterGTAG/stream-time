@@ -4,6 +4,8 @@ If you want to support me, a star or a follow on social media (https://twitch.tv
 
 P.S. If you want 24-hour time instead, remove the `% 12 || 12` on the Hours line. Have fun & God bless!
 
+![Preview of stream time plugin in use on OBS, text reads: "11:39 PM SAT 57°F"](https://raw.githubusercontent.com/WaterGTAG/stream-time/refs/heads/main/preview.png)
+
 ## Old vs. New
 || old.html | new.html |
 | ---         |     ---      |          --- |
